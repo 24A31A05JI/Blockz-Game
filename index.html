@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Blockz Game | N-Puzzle Solver</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: #f8fafc;
+            line-height: 1.6;
+        }
+
+        header {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #111827, #1e293b);
+        }
+
+        .hero {
+            max-width: 900px;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: #38bdf8;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: #cbd5e1;
+            margin-bottom: 30px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 13px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .primary {
+            background: #38bdf8;
+            color: #0f172a;
+        }
+
+        .secondary {
+            border: 1px solid #38bdf8;
+            color: #38bdf8;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+        }
+
+        section {
+            max-width: 1100px;
+            margin: auto;
+            padding: 80px 25px;
+        }
+
+        section h2 {
+            text-align: center;
+            font-size: 2.3rem;
+            margin-bottom: 45px;
+        }
+
+        .intro {
+            text-align: center;
+            max-width: 800px;
+            margin: auto;
+            color: #cbd5e1;
+            font-size: 1.1rem;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: #1e293b;
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid #334155;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: #38bdf8;
+        }
+
+        .card h3 {
+            margin-bottom: 10px;
+            color: #38bdf8;
+        }
+
+        .card p {
+            color: #cbd5e1;
+        }
+
+        .algorithm {
+            background: #111827;
+            border-radius: 15px;
+            padding: 35px;
+            border: 1px solid #334155;
+        }
+
+        .formula {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 1.3rem;
+            color: #38bdf8;
+            font-weight: bold;
+        }
+
+        .screenshots {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .screenshots img {
+            width: 100%;
+            border-radius: 12px;
+            border: 1px solid #334155;
+        }
+
+        .tech-list {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .tech {
+            background: #1e293b;
+            padding: 12px 20px;
+            border-radius: 25px;
+            border: 1px solid #334155;
+        }
+
+        footer {
+            text-align: center;
+            padding: 35px 20px;
+            background: #020617;
+            color: #94a3b8;
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 {
+                font-size: 2.7rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="hero">
+        <h1>🧩 <span>Blockz Game</span></h1>
+
+        <p>
+            N-Puzzle Solver powered by A* Search and Manhattan Distance
+        </p>
+
+        <div class="buttons">
+            <a class="btn primary"
+               href="https://github.com/24A31A05JI/Blockz-Game"
+               target="_blank">
+                View on GitHub
+            </a>
+
+            <a class="btn secondary" href="#features">
+                Explore Project
+            </a>
+        </div>
+    </div>
+</header>
+
+
+<section>
+    <h2>About the Project</h2>
+
+    <p class="intro">
+        Blockz Game is a Python-based N-Puzzle Solver featuring an
+        interactive Tkinter graphical interface and an A* Search
+        Algorithm using the Manhattan Distance heuristic.
+        The application supports 3×3, 4×4 and 5×5 sliding puzzles.
+    </p>
+</section>
+
+
+<section id="features">
+
+    <h2>✨ Features</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>🎮 Interactive GUI</h3>
+            <p>
+                Play and interact with puzzles through a simple
+                Tkinter graphical interface.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>🧩 Multiple Sizes</h3>
+            <p>
+                Supports 3×3, 4×4 and 5×5 N-Puzzle boards.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>🤖 A* Solver</h3>
+            <p>
+                Uses A* Search to automatically find a solution path.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>📐 Manhattan Distance</h3>
+            <p>
+                Uses Manhattan Distance as the heuristic function
+                to guide the search efficiently.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>🎲 Random Generation</h3>
+            <p>
+                Generate random solvable puzzles for different board sizes.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>📊 Search Statistics</h3>
+            <p>
+                Displays information such as states explored during solving.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+
+<section>
+
+    <h2>🧠 How A* Works</h2>
+
+    <div class="algorithm">
+
+        <p>
+            The A* algorithm combines the actual cost of reaching a state
+            with an estimated cost of reaching the goal.
+        </p>
+
+        <div class="formula">
+            f(n) = g(n) + h(n)
+        </div>
+
+        <p style="margin-top: 20px;">
+            In Blockz Game, the heuristic h(n) is calculated using
+            Manhattan Distance. This measures how far each puzzle tile
+            is from its correct position.
+        </p>
+
+    </div>
+
+</section>
+
+
+<section>
+
+    <h2>📸 Screenshots</h2>
+
+    <div class="screenshots">
+
+        <img src="assets/main_menu.png"
+             alt="Blockz Game Main Menu">
+
+        <img src="assets/puzzle_gui.png"
+             alt="Blockz Game Puzzle GUI">
+
+        <img src="assets/astar_solver.png"
+             alt="A* Solver">
+
+    </div>
+
+</section>
+
+
+<section>
+
+    <h2>🛠️ Technologies</h2>
+
+    <div class="tech-list">
+
+        <div class="tech">Python</div>
+        <div class="tech">Tkinter</div>
+        <div class="tech">A* Search</div>
+        <div class="tech">Manhattan Distance</div>
+        <div class="tech">Heapq</div>
+        <div class="tech">Threading</div>
+
+    </div>
+
+</section>
+
+
+<section>
+
+    <h2>🚀 Future Improvements</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>🌙 Dark Mode</h3>
+            <p>Additional interface themes.</p>
+        </div>
+
+        <div class="card">
+            <h3>⏱️ Timer</h3>
+            <p>Track puzzle solving time and moves.</p>
+        </div>
+
+        <div class="card">
+            <h3>💡 Hint System</h3>
+            <p>Provide helpful hints during gameplay.</p>
+        </div>
+
+        <div class="card">
+            <h3>▶️ Animation</h3>
+            <p>Animate the solution path step by step.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<footer>
+
+    <p>
+        © 2026 Nakshatra Kanikella | Blockz Game
+    </p>
+
+    <p>
+        Built with Python, Tkinter and A* Search
+    </p>
+
+</footer>
+
+</body>
+</html>
